@@ -1,0 +1,11 @@
+{
+  "name": "jobs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev --mode production",
+    "types": "cf workers types --mode production",
+    "typecheck": "npm run types && tsc --noEmit"
+  }
+}

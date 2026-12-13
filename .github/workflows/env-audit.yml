@@ -1,0 +1,34 @@
+# Every Worker, container and apps/ Worker traced from its entry point, compared with what it declares for production.
+# A missing required var fails unless scripts/ci/env-trace/allowlist.json lists it, and a listed var that is no longer
+# missing fails too, so the allowlist only shrinks.
+name: Env audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  env-audit-runtimes:
+    name: Env audit (runtimes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run types:workers
+      - run: npm run typecheck
+      - run: npm test
+      - name: Trace each runtime's env needs
+        run: |
+          set -o pipefail
+          status=0
+          npm run -s env:audit:runtimes -- --summary | tee env-trace-summary.txt || status=$?
+          { echo '```'; cat env-trace-summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "api-dev",
+  "account_id": "00000000000000000000000000000000",
+  "main": "dist/index.js",
+  "compatibility_date": "2026-08-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "API_BASE_URL": "https://dev.example.com"
+  },
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" }],
+  // wrangler deploys `--env production` from this block alone: it inherits main, but no vars, secrets or bindings.
+  "env": {
+    "production": {
+      "name": "api",
+      "vars": {
+        "API_BASE_URL": "https://example.com",
+        "ANALYTICS_URL": "https://analytics.example.com"
+      },
+      "secrets": { "required": ["ANALYTICS_TOKEN"] },
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" }]
+    }
+  }
+}

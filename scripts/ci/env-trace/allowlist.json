@@ -1,0 +1,11 @@
+{
+  "workers/event-forwarder": [
+    "ANALYTICS_TOKEN"
+  ],
+  "workers/jobs/container": [
+    "PAYMENTS_API_KEY"
+  ],
+  "apps/api": [
+    "EMAIL_API_KEY"
+  ]
+}
